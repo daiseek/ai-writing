@@ -1,0 +1,3 @@
+[submodule "external/Should_Developers_wrtie_well"]
+	path = external/Should_Developers_wrtie_well
+	url = https://github.com/Insight-daiseek/Should_Developers_wrtie_well.git
