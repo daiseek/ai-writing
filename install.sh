@@ -17,7 +17,7 @@ fail() {
 }
 
 command -v git >/dev/null 2>&1 || fail 'Git을 찾을 수 없습니다.' 'Git을 설치한 후 다시 실행하세요.'
-script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P) || fail '스크립트 디렉터리를 확인할 수 없습니다.' '스크립트 위치와 접근 권한을 확인하세요.'
+script_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P) || fail '스크립트 디렉터리를 확인할 수 없습니다.' '스크립트 위치와 접근 권한을 확인하세요.'
 repo_dir=$script_dir
 submodule_dir=$repo_dir/external/Should_Developers_wrtie_well
 [ -n "${HOME:-}" ] || fail 'HOME 환경 변수가 설정되지 않았습니다.' 'HOME을 설정한 후 다시 실행하세요.'
@@ -26,7 +26,7 @@ install_dir=$HOME/.agents/skills/ai-writing
 git -C "$repo_dir" rev-parse --show-toplevel >/dev/null 2>&1 || fail 'Git 저장소를 확인할 수 없습니다.' '저장소를 복제한 후 install.sh를 실행하세요.'
 
 if [ -L "$install_dir" ]; then
-  link_dir=$(CDPATH= cd -- "$install_dir" 2>/dev/null && pwd -P) || link_dir=
+  link_dir=$(CDPATH='' cd -- "$install_dir" 2>/dev/null && pwd -P) || link_dir=
   [ "$link_dir" = "$repo_dir" ] || fail "설치 경로가 다른 대상을 가리킵니다: $install_dir" '기존 대상을 확인하고 직접 정리한 후 다시 실행하세요.'
 elif [ -e "$install_dir" ]; then
   fail "설치 경로가 이미 존재합니다: $install_dir" '기존 대상을 확인하고 직접 정리한 후 다시 실행하세요.'
@@ -70,4 +70,4 @@ mkdir -p "$(dirname "$install_dir")" || fail '설치 상위 디렉터리를 만�
 if [ ! -L "$install_dir" ]; then
   ln -s "$repo_dir" "$install_dir" || fail '심볼릭 링크 생성에 실패했습니다.' '설치 경로의 충돌과 쓰기 권한을 확인하세요.'
 fi
-printf '설치 경로: %s\n원본 저장소: %s\nai-writing Commit: %s\n외부 저장소 Commit: %s\nCodex CLI 호출: $ai-writing\n' "$install_dir" "$repo_dir" "$repo_commit" "$external_commit"
+printf '설치 경로: %s\n원본 저장소: %s\nai-writing Commit: %s\n외부 저장소 Commit: %s\nCodex CLI 호출: %s\n' "$install_dir" "$repo_dir" "$repo_commit" "$external_commit" "\$ai-writing"

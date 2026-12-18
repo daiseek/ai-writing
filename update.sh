@@ -26,7 +26,7 @@ fail() {
 }
 
 command -v git >/dev/null 2>&1 || fail 'Git을 찾을 수 없습니다.' 'Git을 설치한 후 다시 실행하세요.'
-repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P) || fail '스크립트 위치를 확인할 수 없습니다.' '스크립트 위치와 접근 권한을 확인하세요.'
+repo_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P) || fail '스크립트 위치를 확인할 수 없습니다.' '스크립트 위치와 접근 권한을 확인하세요.'
 submodule_path=external/Should_Developers_wrtie_well
 submodule_dir=$repo_dir/$submodule_path
 git -C "$repo_dir" rev-parse --show-toplevel >/dev/null 2>&1 || fail 'Git 저장소를 확인할 수 없습니다.' '저장소에서 스크립트를 실행하세요.'

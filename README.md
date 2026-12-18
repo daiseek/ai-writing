@@ -68,6 +68,22 @@ im-not-ai의 `humanize-korean` Skill이 별도로 설치되어 있고 윤문이 
 - [문체 규칙](references/style-guide.md)과 [최종 검수 체크리스트](references/review-checklist.md).
 - [문체 예시](examples/preferred.md)와 [수정 전·후 예시](examples/before-after.md).
 
+## 테스트와 CI
+
+로컬 테스트에는 Python 3, PyYAML, Git, Bash와 ShellCheck가 필요하다. 먼저 Submodule을 초기화한다.
+
+```bash
+git submodule update --init --recursive
+python3 -m pip install 'PyYAML>=6,<7'
+bash -n install.sh update.sh
+shellcheck install.sh update.sh
+python3 -B -m unittest discover -s tests -v
+```
+
+테스트는 임시 Git 저장소와 별도 HOME을 사용하며 종료 시 정리한다. 실제 설치 경로와 외부 원격 저장소를 변경하지 않는다. 외부 저장소의 Submodule이 초기화되어 있고 상위 저장소에 기록된 커밋과 일치해야 구조 검증이 통과한다.
+
+GitHub Actions는 Push, Pull Request 및 수동 실행 시 Ubuntu와 macOS에서 같은 셸 검사와 Python 테스트를 실행한다. 재귀적 Submodule 체크아웃에는 외부 저장소에 대한 읽기 권한이 필요하다.
+
 ## 라이선스
 
 [Apache License 2.0](LICENSE)
