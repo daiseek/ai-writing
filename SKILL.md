@@ -13,7 +13,7 @@ description: 한국어 문서나 기술 문서의 작성, 수정, 검수를 요�
 2. [문서 유형별 참조 규칙](references/document-selection.md)을 읽고 외부 에이전트 지침, 공통·유형별 체크리스트와 해당 출력 양식을 선택한다. 유형이나 적용 기준이 불명확하면 확인이 필요한 사항을 보고한다.
 3. 선택한 외부 템플릿과 체크리스트를 읽고 필수 내용과 목차를 구성한다. 기존 문서 수정 시 허용된 범위와 원문의 사실을 유지한다.
 4. [공통 문체](references/style-guide.md), [문장 규칙](references/sentence-rules.md), [표현 형식](references/structure-rules.md), [정보 밀도 규칙](references/conciseness-rules.md)을 읽고 적용한다. 표현을 판단할 때 필요한 경우 [선호 문체 예시](examples/preferred.md)와 [수정 전·후 예시](examples/before-after.md)를 참고한다. 선호 판단의 원본 근거가 필요하면 [선호도 테스트](examples/preference-tests.md)를 확인한다.
-5. im-not-ai가 설치되어 있고 사용자가 윤문을 허용한 경우 설계 방향에 따라 ai-writing 적용 후 윤문할 수 있다. 적용했다면 다음 단계에서 필수 내용과 개인 문체를 다시 확인한다.
+5. im-not-ai 연계 시 [연계 지침](references/integration-im-not-ai.md)을 읽는다. 윤문이 허용되고 `humanize-korean` Skill을 사용할 수 있으면 ai-writing 적용 후 해당 Skill의 절차에 따라 윤문한다. 사용할 수 없거나 윤문이 허용되지 않으면 이 단계를 생략한다.
 6. 선택한 외부 체크리스트와 [최종 검수 체크리스트](references/review-checklist.md)로 결과를 대조한다. 적용한 참조 파일, 확인이 필요한 사항과 원문 수정 여부를 결과에 밝힌다.
 
 ## 우선순위와 참조 누락

@@ -42,7 +42,7 @@ if [ "$initialize_submodule" -eq 1 ]; then
 fi
 
 missing=0
-for path in SKILL.md references/style-guide.md references/sentence-rules.md references/structure-rules.md references/conciseness-rules.md references/document-selection.md references/review-checklist.md examples/preferred.md examples/before-after.md examples/preference-tests.md; do
+for path in SKILL.md references/style-guide.md references/sentence-rules.md references/structure-rules.md references/conciseness-rules.md references/document-selection.md references/review-checklist.md references/integration-im-not-ai.md examples/preferred.md examples/before-after.md examples/preference-tests.md; do
   if [ ! -f "$repo_dir/$path" ]; then
     printf '누락된 파일: %s\n' "$repo_dir/$path" >&2
     missing=1
